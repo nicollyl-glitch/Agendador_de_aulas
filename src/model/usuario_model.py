@@ -13,7 +13,7 @@ class Usuario:
             return False
         #campos da tabela
         try:
-            cursor.execute(""" insert into tb_usuario(login, senha) 
+            cursor.execute(""" insert into tb_usuario(senha, login) 
                                 values(%s, %s)
 
                     """,[senha, login])# valores que apreceram após o preenchimento do campo
@@ -34,9 +34,9 @@ class Usuario:
                     return None
         try:
             cursor.execute(""" select login, senha from tb_usuarios 
-                                where login = %s
-                                and senha = %s
-                    """, [login, senha])
+                                where senha = %s
+                                and login = %s
+                    """, [senha, login])
             
             resultado = cursor.fetchone()
             conexao.close()
