@@ -4,8 +4,8 @@ USE agendador_aulas;
 
 CREATE TABLE tb_usuario (
     id_usuario INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    senha VARCHAR(50),
-    login VARCHAR(50)
+    senha VARCHAR(50) NOT NULL,
+    login VARCHAR(50) NOT NULL UNIQUE
 );
 
 CREATE TABLE tb_aulas (
@@ -15,11 +15,10 @@ CREATE TABLE tb_aulas (
     nome_professor VARCHAR(50) NOT NULL,
     identificacao VARCHAR(50) NOT NULL,
     materia VARCHAR(50) NOT NULL,
-    id_usuario INT NOT NULL,
+    login VARCHAR(50) NOT NULL,
 
-    FOREIGN KEY (id_usuario) REFERENCES tb_usuario (id_usuario)
+    FOREIGN KEY (login) REFERENCES tb_usuario (login)
 );
-
 
 
 

@@ -1,43 +1,58 @@
 from src.database.conexao import Conexao
 
+
+from src.database.conexao import Conexao
+
 class Aulas:
-    def __init__(self):
-        pass
 
-    @staticmethod 
-    def cadastrar(hora_inicio:str, hora_fim:str, nome_professor:str, identificacao, materia, id_usuario) -> bool:#se o login ou senha não fosse obrigatorios, então poderia ser (login:str = none)
-        conexao, cursor= Conexao().conectar()
+    @staticmethod
+    def cadastrar(hora_inicio: str, hora_fim: str,
+                  nome_professor: str, identificacao: str,
+                  materia: str, login: str) -> bool:
 
-        if conexao == None:
+        conexao, cursor = Conexao.conectar()
+
+        if conexao is None:
             print("Erro ao tentar conectar!")
             return False
-        #campos da tabela
-        try:
-            cursor.execute(""" insert into tb_aulas(hora_inicio, hora_fim, nome_professor, identificacao, materia, id_usuario) 
-                                values(%s, %s,%s,%s,%s,%s)
 
-                    """,[hora_inicio, hora_fim, nome_professor, identificacao, materia, id_usuario])# valores que apreceram após o preenchimento do campo
+        try:
+            cursor.execute("""
+                INSERT INTO tb_aulas
+                (hora_inicio, hora_fim, nome_professor,
+                 identificacao, materia, login)
+                VALUES (%s, %s, %s, %s, %s, %s)
+            """, (
+                hora_inicio,
+                hora_fim,
+                nome_professor,
+                identificacao,
+                materia,
+                login
+            ))
+
             conexao.commit()
             conexao.close()
-            return True
+            return   True      
         except Exception as e:
             print(f"Erro ao inserir: {e}")
+            
             return False
 
 
 
     @staticmethod
-    def verificar(id_usuario: int) -> dict:
+    def verificar(login: str) -> dict:
         conexao, cursor = Conexao().conectar()
         if conexao == None:
             print("Erro ao tentar conectar")
             return None
         try:
             cursor.execute("""
-                SELECT id_usuario
+                SELECT login
                 FROM tb_aulas
-                WHERE id_usuario = %s
-            """, (id_usuario,))
+                WHERE login = %s
+            """, [login])
 
             resultado = cursor.fetchone()
             conexao.close()
@@ -46,3 +61,7 @@ class Aulas:
         except Exception as e:
             print(f"erro ao verificar: {e}")
             return False
+
+
+
+    

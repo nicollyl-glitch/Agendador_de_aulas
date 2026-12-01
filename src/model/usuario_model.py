@@ -33,7 +33,7 @@ class Usuario:
                     print("Erro ao tentar conectar")
                     return None
         try:
-            cursor.execute(""" select login, senha from tb_usuarios 
+            cursor.execute(""" select login, senha from tb_usuario 
                                 where senha = %s
                                 and login = %s
                     """, [senha, login])
