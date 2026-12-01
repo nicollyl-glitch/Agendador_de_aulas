@@ -1,142 +1,150 @@
-import flet as ft
 
 import flet as ft
+from src.model.aulas_model import Aulas
+
 
 class HorarioView(ft.View):
-    def __init__(self, pagina: ft.Page):
-        super().__init__()
 
-        self.pagina = pagina
-        self.route = "/horario"
-        self.bgcolor = "#eeffe6"
+    def __init__(self, pagina, login):
 
-        # Dias da semana
-        dias = [
-            "SEGUNDA",
-            "TERÇA",
-            "QUARTA",
-            "QUINTA",
-            "SEXTA"
-        ]
-
-        # Horários
-        horarios = [
-            "07:00",
-            "08:00",
-            "09:00",
-            "10:00",
-            "11:00"
-        ]
-
-        # Dados de exemplo (posteriormente virão do banco)
-        materias = {
-            "SEGUNDA": {
-                "07:00": "Matemática",
-                "08:00": "Português",
-                "09:00": "História"
-            },
-            "TERÇA": {
-                "07:00": "Geografia",
-                "08:00": "Biologia"
-            },
-            "QUARTA": {
-                "07:00": "Programação",
-                "08:00": "Matemática"
-            },
-            "QUINTA": {
-                "07:00": "Inglês",
-                "09:00": "Física"
-            },
-            "SEXTA": {
-                "07:00": "Banco de Dados",
-                "08:00": "Programação"
-            }
-        }
-
-        # Função para criar cada célula
-        def criar_celula(texto, cor="#ffffff", largura=None):
-            return ft.Container(
-                content=ft.Text(
-                    texto,
-                    size=12,
-                    color="#155309",
-                    weight="bold",
-                    text_align=ft.TextAlign.CENTER
-                ),
-                bgcolor=cor,
-                width=largura,
-                height=65,
-                expand=1 if largura is None else None,
-                alignment=ft.Alignment(0, 0),
-                border=ft.border.all(1, "#c5d6bd"),
-                border_radius=5
-            )
-
-        # Cabeçalho dos dias
-        cabecalho = ft.Row(
-            controls=[
-                criar_celula("HORÁRIO", "#cf71fa", 90)
-            ] + [
-                criar_celula(dia, "#cf71fa")
-                for dia in dias
-            ],
-            spacing=5
+        super().__init__(
+            route="/horario",
+            scroll=ft.ScrollMode.AUTO
         )
 
-        # Linhas dos horários
+        self.pagina = pagina
+        self.login = login
+
+        dias = [
+            "Segunda",
+            "Terça",
+            "Quarta",
+            "Quinta",
+            "Sexta"
+        ]
+
+        # Buscar os horários cadastrados pelo usuário
+        aulas = Aulas.listar_horarios(self.login)
+
+        # Converter horários para o formato HH:MM
+        def formatar_hora(valor):
+
+            if hasattr(valor, "total_seconds"):
+                segundos = int(valor.total_seconds())
+                horas = segundos // 3600
+                minutos = (segundos % 3600) // 60
+                return f"{horas:02d}:{minutos:02d}"
+
+            return str(valor)[:5]
+
+        # Descobrir os intervalos cadastrados
+        horarios = sorted(set(
+            (
+                formatar_hora(aula["hora_inicio"]),
+                formatar_hora(aula["hora_fim"])
+            )
+            for aula in aulas
+        ))
+
+        # Criar cabeçalho
+        colunas = [
+            ft.DataColumn(
+                ft.Text("Horário", weight=ft.FontWeight.BOLD)
+            )
+        ]
+
+        for dia in dias:
+            colunas.append(
+                ft.DataColumn(
+                    ft.Text(dia, weight=ft.FontWeight.BOLD)
+                )
+            )
+
+        # Criar linhas da tabela
         linhas = []
 
-        for horario in horarios:
+        for inicio, fim in horarios:
 
             celulas = [
-                criar_celula(horario, "#d9c0e8", 90)
+                ft.DataCell(
+                    ft.Text(f"{inicio} - {fim}")
+                )
             ]
 
             for dia in dias:
 
-                materia = materias.get(dia, {}).get(
-                    horario, ""
-                )
+                materias = []
+
+                for aula in aulas:
+
+                    hora_inicio = formatar_hora(
+                        aula["hora_inicio"]
+                    )
+
+                    hora_fim = formatar_hora(
+                        aula["hora_fim"]
+                    )
+
+                    if (
+                        aula["dia_semana"] == dia
+                        and hora_inicio == inicio
+                        and hora_fim == fim
+                    ):
+
+                        materias.append(
+                            f'{aula["materia"]}\n'
+                            f'{aula["nome_professor"]}'
+                        )
+
+                texto = "\n\n".join(materias) if materias else "Livre"
 
                 celulas.append(
-                    criar_celula(
-                        materia,
-                        "#ffffff" if materia else "#f3f5f1"
+                    ft.DataCell(
+                        ft.Text(texto, size=12)
                     )
                 )
 
             linhas.append(
-                ft.Row(
-                    controls=celulas,
-                    spacing=5
-                )
+                ft.DataRow(cells=celulas)
             )
 
-        # Conteúdo da página
+        # Montar tabela
+        tabela = ft.DataTable(
+            columns=colunas,
+            rows=linhas,
+            border=ft.border.all(1, "#CCCCCC"),
+            vertical_lines=ft.border.BorderSide(
+                1, "#CCCCCC"
+            ),
+            horizontal_lines=ft.border.BorderSide(
+                1, "#CCCCCC"
+            ),
+            column_spacing=25,
+        )
+
         self.controls = [
-            ft.Column(
-                controls=[
-                    ft.Text(
-                        "Meu Horário",
-                        size=30,
-                        weight="bold",
-                        color="#155309"
-                    ),
+            ft.Container(
+                content=ft.Column(
+                    controls=[
+                        ft.Text(
+                            "Meu Horário Semanal",
+                            size=28,
+                            weight=ft.FontWeight.BOLD
+                        ),
 
-                    ft.Text(
-                        "Visualize suas aulas durante a semana",
-                        size=14,
-                        color="#666666"
-                    ),
+                        ft.Text(
+                            "Visualize suas aulas cadastradas.",
+                            size=14,
+                            color="#888888"
+                        ),
 
-                    ft.Container(height=10),
-
-                    cabecalho,
-
-                    *linhas
-                ],
-                horizontal_alignment="CENTER",
-                spacing=10,
-                scroll=ft.ScrollMode.AUTO
+                        ft.Row(
+                            controls=[tabela],
+                            scroll=ft.ScrollMode.AUTO
+                        )
+                    ],
+                    spacing=20
+                ),
+                padding=20
             )
         ]

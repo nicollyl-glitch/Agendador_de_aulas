@@ -23,7 +23,7 @@ class CadastroUsuarioView(ft.View):
 
        
         titulo = ft.Text(value ="Cadastro de Usuário",
-                         size = 40,
+                         size = 20,
                          color = "#06662b",
                          font_family= "Elephant")
 
