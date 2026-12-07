@@ -16,6 +16,7 @@ CREATE TABLE tb_aulas (
     identificacao VARCHAR(50) NOT NULL,
     materia VARCHAR(50) NOT NULL,
     login VARCHAR(50) NOT NULL,
+    dia_semana VARCHAR (50) NOT NULL
 
     FOREIGN KEY (login) REFERENCES tb_usuario (login)
 );

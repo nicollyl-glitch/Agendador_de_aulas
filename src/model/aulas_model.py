@@ -20,8 +20,8 @@ class Aulas:
             cursor.execute("""
                 INSERT INTO tb_aulas
                 (hora_inicio, hora_fim, nome_professor,
-                 identificacao, materia, login)
-                VALUES (%s, %s, %s, %s, %s, %s)
+                 identificacao, materia, dia_semana,login)
+                VALUES (%s, %s, %s, %s, %s, %s,%s)
             """, (
                 hora_inicio,
                 hora_fim,
@@ -42,25 +42,33 @@ class Aulas:
 
 
     @staticmethod
-    def verificar(login: str) -> dict:
+    def listar_aulas(login):
+
         conexao, cursor = Conexao().conectar()
-        if conexao == None:
-            print("Erro ao tentar conectar")
-            return None
+
+        if conexao is None:
+            print("Erro ao conectar!")
+            return []
+
         try:
             cursor.execute("""
-                SELECT login
+                SELECT dia_semana, hora_inicio, hora_fim,
+                       materia, nome_professor, identificacao
                 FROM tb_aulas
                 WHERE login = %s
-            """, [login])
+                ORDER BY hora_inicio
+            """, (login,))
 
-            resultado = cursor.fetchone()
-            conexao.close()
-
+            resultado = cursor.fetchall()
             return resultado
+
         except Exception as e:
-            print(f"erro ao verificar: {e}")
-            return False
+            print(f"Erro ao buscar aulas: {e}")
+            return []
+
+        finally:
+            cursor.close()
+            conexao.close()
 
 
 

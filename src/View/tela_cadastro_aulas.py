@@ -50,7 +50,19 @@ class CadastroAulasView(ft.View):
                                                             bgcolor = "#C6EEC6",
                                                             border_radius = 15,
                                                             border_color = "#04641c" )
-        
+
+        self.campo_dia_semana = ft.Dropdown(
+                                label="Dia da semana",
+                                options=[
+                                    ft.dropdown.Option("Segunda-feira"),
+                                    ft.dropdown.Option("Terça-feira"),
+                                    ft.dropdown.Option("Quarta-feira"),
+                                    ft.dropdown.Option("Quinta-feira"),
+                                    ft.dropdown.Option("Sexta-feira"),
+                                ],
+                                width=250
+                            )
+                                    
 
         
         button_salvar = ft.Button(content = "Salvar", 
@@ -61,7 +73,7 @@ class CadastroAulasView(ft.View):
 
 
 
-        self.controls = [titulo, self.campo_hora_inicio, self.campo_hora_fim, self.campo_nome_professor, self.campo_identificacao, self.campo_materia, button_salvar]
+        self.controls = [titulo, self.campo_hora_inicio, self.campo_hora_fim, self.campo_nome_professor, self.campo_identificacao, self.campo_materia, self.campo_dia_semana,button_salvar]
 
 
     
@@ -73,6 +85,7 @@ class CadastroAulasView(ft.View):
             self.campo_nome_professor.value,
             self.campo_identificacao.value,
             self.campo_materia.value,
+            self.campo_dia_semana.value
             self.login
         )
 
@@ -82,6 +95,8 @@ class CadastroAulasView(ft.View):
             self.campo_nome_professor.value = ""
             self.campo_identificacao.value = ""
             self.campo_materia.value = ""
+            self.campo_dia_semana.value = None
+
 
 
             self.pagina.update()

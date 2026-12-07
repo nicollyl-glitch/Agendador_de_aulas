@@ -1,150 +1,209 @@
 
+
+
+
 import flet as ft
 from src.model.aulas_model import Aulas
 
 
 class HorarioView(ft.View):
 
-    def __init__(self, pagina, login):
-
-        super().__init__(
-            route="/horario",
-            scroll=ft.ScrollMode.AUTO
-        )
+    def __init__(self, pagina: ft.Page, login):
+        super().__init__()
 
         self.pagina = pagina
         self.login = login
 
+        self.route = "/horario"
+        self.bgcolor = "#ecffe6"
+        self.scroll = ft.ScrollMode.AUTO
+
         dias = [
-            "Segunda",
-            "Terça",
-            "Quarta",
-            "Quinta",
-            "Sexta"
+            "Segunda-feira",
+            "Terça-feira",
+            "Quarta-feira",
+            "Quinta-feira",
+            "Sexta-feira"
         ]
 
-        # Buscar os horários cadastrados pelo usuário
-        aulas = Aulas.listar_horarios(self.login)
+        titulo = ft.Text(
+            "Meu horário semanal",
+            size=25,
+            color="#126b00",
+            weight=ft.FontWeight.BOLD
+        )
 
-        # Converter horários para o formato HH:MM
-        def formatar_hora(valor):
+        # Buscar aulas do usuário no banco
+        aulas = Aulas.listar_aulas(self.login)
 
-            if hasattr(valor, "total_seconds"):
-                segundos = int(valor.total_seconds())
-                horas = segundos // 3600
-                minutos = (segundos % 3600) // 60
-                return f"{horas:02d}:{minutos:02d}"
-
-            return str(valor)[:5]
-
-        # Descobrir os intervalos cadastrados
+        # Identificar os horários existentes
         horarios = sorted(set(
-            (
-                formatar_hora(aula["hora_inicio"]),
-                formatar_hora(aula["hora_fim"])
-            )
-            for aula in aulas
-        ))
+            str(aula[1])[:5] for aula in aulas 
+        )) #*aprendi (sorted serve para ordenar uma lista com outra nova lista sem alterar a lista original)
 
-        # Criar cabeçalho
-        colunas = [
-            ft.DataColumn(
-                ft.Text("Horário", weight=ft.FontWeight.BOLD)
+        # Criar o cabeçalho
+        cabecalho = [
+            ft.Container(
+                content=ft.Text(
+                    "Horário",
+                    color="white",
+                    weight=ft.FontWeight.BOLD
+                ),
+                bgcolor="#1e6b0f",
+                width=100,
+                height=60,
+                alignment=ft.Alignment.CENTER
             )
         ]
 
         for dia in dias:
-            colunas.append(
-                ft.DataColumn(
-                    ft.Text(dia, weight=ft.FontWeight.BOLD)
+            cabecalho.append(
+                ft.Container(
+                    content=ft.Text(
+                        dia,
+                        color="white",
+                        weight=ft.FontWeight.BOLD,
+                        text_align=ft.TextAlign.CENTER
+                    ),
+                    bgcolor="#1e6b0f",
+                    width=155,
+                    height=60,
+                    alignment=ft.Alignment.CENTER,
+                    padding=5
                 )
             )
 
-        # Criar linhas da tabela
-        linhas = []
+        linhas = [ft.Row(controls=cabecalho, spacing=2)]
 
-        for inicio, fim in horarios:
+        # Criar as linhas de horários
+        for horario in horarios:
 
             celulas = [
-                ft.DataCell(
-                    ft.Text(f"{inicio} - {fim}")
+                ft.Container(
+                    content=ft.Text(
+                        horario,
+                        weight=ft.FontWeight.BOLD
+                    ),
+                    bgcolor="#C6EEC6",
+                    width=100,
+                    height=120,
+                    alignment=ft.Alignment.CENTER
                 )
             ]
 
             for dia in dias:
 
-                materias = []
+                # Encontrar a aula daquele dia e horário
+                aulas_encontradas = [
+                    aula for aula in aulas
+                    if aula[0] == dia
+                    and str(aula[1])[:5] == horario
+                ]
 
-                for aula in aulas:
+                conteudo = []
 
-                    hora_inicio = formatar_hora(
-                        aula["hora_inicio"]
-                    )
+                for aula in aulas_encontradas:
 
-                    hora_fim = formatar_hora(
-                        aula["hora_fim"]
-                    )
+                    materia = aula[3]
+                    professor = aula[4]
+                    sala = aula[5]
+                    hora_fim = str(aula[2])[:5]
 
-                    if (
-                        aula["dia_semana"] == dia
-                        and hora_inicio == inicio
-                        and hora_fim == fim
-                    ):
-
-                        materias.append(
-                            f'{aula["materia"]}\n'
-                            f'{aula["nome_professor"]}'
+                    conteudo.append(
+                        ft.Text(
+                            materia,
+                            weight=ft.FontWeight.BOLD,
+                            color="#126b00",
+                            size=13
                         )
+                    )
 
-                texto = "\n\n".join(materias) if materias else "Livre"
+                    conteudo.append(
+                        ft.Text(
+                            f"Professor: {professor}",
+                            size=10
+                        )
+                    )
+
+                    conteudo.append(
+                        ft.Text(
+                            f"Sala: {sala}",
+                            size=10
+                        )
+                    )
+
+                    conteudo.append(
+                        ft.Text(
+                            f"Até: {hora_fim}",
+                            size=10
+                        )
+                    )
+
+                if not conteudo:
+                    conteudo = [
+                        ft.Text(
+                            "-",
+                            color="#888888"
+                        )
+                    ]
 
                 celulas.append(
-                    ft.DataCell(
-                        ft.Text(texto, size=12)
+                    ft.Container(
+                        content=ft.Column(
+                            controls=conteudo,
+                            spacing=3,
+                            alignment=ft.MainAxisAlignment.CENTER,
+                            horizontal_alignment=ft.CrossAxisAlignment.CENTER
+                        ),
+                        bgcolor="#ffffff",
+                        border=ft.border.all(1, "#9dcc9d"),
+                        border_radius=8,
+                        width=155,
+                        height=120,
+                        padding=5,
+                        alignment=ft.Alignment.CENTER
                     )
                 )
 
             linhas.append(
-                ft.DataRow(cells=celulas)
+                ft.Row(
+                    controls=celulas,
+                    spacing=2
+                )
             )
 
-        # Montar tabela
-        tabela = ft.DataTable(
-            columns=colunas,
-            rows=linhas,
-            border=ft.border.all(1, "#CCCCCC"),
-            vertical_lines=ft.border.BorderSide(
-                1, "#CCCCCC"
-            ),
-            horizontal_lines=ft.border.BorderSide(
-                1, "#CCCCCC"
-            ),
-            column_spacing=25,
+        if not aulas:
+            mensagem = ft.Text(
+                "Nenhuma aula cadastrada ainda.",
+                color="#126b00",
+                size=16
+            )
+        else:
+            mensagem = ft.Text(
+                "Horários cadastrados no banco de dados.",
+                color="#126b00"
+            )
+
+        tabela = ft.Column(
+            controls=linhas,
+            spacing=3,
+            scroll=ft.ScrollMode.AUTO
         )
 
         self.controls = [
             ft.Container(
                 content=ft.Column(
                     controls=[
-                        ft.Text(
-                            "Meu Horário Semanal",
-                            size=28,
-                            weight=ft.FontWeight.BOLD
-                        ),
-
-                        ft.Text(
-                            "Visualize suas aulas cadastradas.",
-                            size=14,
-                            color="#888888"
-                        ),
-
-                        ft.Row(
-                            controls=[tabela],
-                            scroll=ft.ScrollMode.AUTO
-                        )
+                        titulo,
+                        mensagem,
+                        tabela
                     ],
-                    spacing=20
+                    spacing=20,
+                    horizontal_alignment=ft.CrossAxisAlignment.CENTER
                 ),
-                padding=20
+                padding=15,
+                expand=True
             )
         ]
+
+       
