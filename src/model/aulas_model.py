@@ -32,6 +32,8 @@ class Aulas:
                 login
             ))
 
+
+
             conexao.commit()
             conexao.close()
             return   True      
@@ -39,7 +41,26 @@ class Aulas:
             print(f"Erro ao inserir: {e}")
             
             return False
-
+    
+    @staticmethod 
+    def verificar(hora_inicio:str,dia_semana:str) -> dict:
+        conexao, cursor = Conexao().conectar()
+        if conexao == None:
+                    print("Erro ao tentar conectar")
+                    return None
+        try:
+            cursor.execute(""" select hora_inicio, dia_semana from tb_aulas 
+                                where hora_inicio = %s
+                                and dia_semana = %s
+                    """, [hora_inicio, dia_semana])
+            
+            resultado = cursor.fetchone()
+            conexao.close()
+            
+            return resultado
+        except Exception as e:
+             print(f"erro ao verificar: {e}")
+             return False
 
 
     @staticmethod
@@ -53,7 +74,7 @@ class Aulas:
 
         try:
             cursor.execute("""
-                SELECT dia_semana, hora_inicio, hora_fim,
+                SELECT id_aulas, dia_semana, hora_inicio, hora_fim,
                        materia, nome_professor, identificacao
                 FROM tb_aulas
                 WHERE login = %s

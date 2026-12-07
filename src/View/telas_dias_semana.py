@@ -1,13 +1,13 @@
 import flet as ft
-from src.model.aulas_model import Aulas
+from src.model.aulas_model import Aulas 
 
 
 class HorarioView(ft.View):
 
     def __init__(self, pagina: ft.Page):
         super().__init__()
-        self.vertical_alignment= "Center"
-        
+        self.vertical_alignment = "Center"
+
         self.pagina = pagina
         self.login = pagina.session.store.get("usuario_logado")
 
@@ -29,7 +29,7 @@ class HorarioView(ft.View):
             size=25,
             color="#126b00",
             weight=ft.FontWeight.BOLD,
-            font_family= "Elephant"
+            font_family="Elephant",
         )
 
         # Buscar as aulas cadastradas do usuário logado
@@ -38,9 +38,9 @@ class HorarioView(ft.View):
         # Guardar os horários únicos e colocar em ordem
         horarios = []
         for aula in aulas:
-            horario = str(aula["hora_inicio"])[:5] #-> quero que pegue a 5 primeiras caracteres
+            horario = str(aula["hora_inicio"])[:5]  # pega os 5 primeiros caracteres
             if horario not in horarios:
-                horarios.append(horario) # parte criada para quando o usuario digitar o horario que ele quer começar a aula dele
+                horarios.append(horario)
 
         horarios.sort()
 
@@ -79,19 +79,16 @@ class HorarioView(ft.View):
         for horario in horarios:
             celulas = [
                 ft.Container(
-                    content=(ft.Row(ft.Text(horario, weight=ft.FontWeight.BOLD, color="#126b00"))
-                             , #negrito
+                    content=ft.Text(
+                        horario, weight=ft.FontWeight.BOLD, color="#126b00"
+                    ),
                     bgcolor="#C6EEC6",
                     width=100,
                     height=120,
                     border_radius=8,
                     alignment=ft.Alignment.CENTER,
-                    
-
                 )
             ]
-
-           
 
             for dia in dias:
                 conteudo = []
@@ -102,12 +99,28 @@ class HorarioView(ft.View):
                         aula["dia_semana"] == dia
                         and str(aula["hora_inicio"])[:5] == horario
                     ):
+                        # Linha com o nome da matéria + ícone de excluir
                         conteudo.append(
-                            ft.Text(
-                                str(aula["materia"]),
-                                weight=ft.FontWeight.BOLD,
-                                color="#126b00",
-                                text_align=ft.TextAlign.CENTER,
+                            ft.Row(
+                                controls=[
+                                    ft.Text(
+                                        str(aula["materia"]),
+                                        weight=ft.FontWeight.BOLD,
+                                        color="#126b00",
+                                        expand=True,
+                                        overflow=ft.TextOverflow.ELLIPSIS,
+                                    ),
+                                    ft.IconButton(
+                                        icon=ft.Icons.DELETE,
+                                        icon_color="#126b00",
+                                        icon_size=18,
+                                        tooltip="Excluir aula",
+                                        data=aula.get("id_aulas"),
+                                        on_click=self.excluir_aula,
+                                    ),
+                                ],
+                                alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                                spacing=2,
                             )
                         )
                         conteudo.append(
@@ -141,7 +154,6 @@ class HorarioView(ft.View):
                         content=ft.Column(
                             controls=conteudo,
                             alignment=ft.MainAxisAlignment.CENTER,
-                            # horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                             spacing=2,
                         ),
                         bgcolor="white",
@@ -157,16 +169,15 @@ class HorarioView(ft.View):
             linhas.append(ft.Row(controls=celulas, spacing=4))
 
         # Mensagem de status
-        if len(aulas) == 0: #*aprendi (len serve para contar os itens)
+        if len(aulas) == 0:
             mensagem = "Nenhuma aula cadastrada ainda."
         else:
-            mensagem = f"Total de {len(aulas)} aula(s) cadastrada(s)." #essa mensagem serve para indicar ao usuario quantas aulas estão cadastradas
+            mensagem = f"Total de {len(aulas)} aula(s) cadastrada(s)."
 
         tabela = ft.Column(
             controls=linhas,
             spacing=4,
             scroll=ft.ScrollMode.AUTO,
-            
         )
 
         self.controls = [
@@ -184,3 +195,11 @@ class HorarioView(ft.View):
                 expand=True,
             )
         ]
+
+        
+
+    def excluir_aula(self, e):
+        id_aula = e.control.aula
+        if id_aula and Aulas.excluir(id_aula):
+            self.pagina.views[-1] = HorarioView(self.pagina)
+            self.pagina.update()

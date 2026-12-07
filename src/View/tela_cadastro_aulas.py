@@ -79,6 +79,8 @@ class CadastroAulasView(ft.View):
     
     def cadastrar_aula(self):
 
+        
+
         resultado = Aulas().cadastrar(
             self.campo_hora_inicio.value,
             self.campo_hora_fim.value,
