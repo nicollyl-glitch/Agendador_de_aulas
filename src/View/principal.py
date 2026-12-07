@@ -25,7 +25,8 @@ class PrincipalView(ft.View):
         
         titulo = ft.Text(value= f"Bem-vindo(a)!{self.login} ao seu agendador de aulas",
                         size=30,
-                         font_family= "Elephant")
+                         font_family= "Elephant",
+                          color = "#126b00")
 
 
         self.controls = [imagem, titulo]

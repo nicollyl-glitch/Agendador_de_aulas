@@ -8,7 +8,7 @@ class Aulas:
     @staticmethod
     def cadastrar(hora_inicio: str, hora_fim: str,
                   nome_professor: str, identificacao: str,
-                  materia: str, login: str) -> bool:
+                  materia: str, dia_semana,login: str) -> bool:
 
         conexao, cursor = Conexao.conectar()
 
@@ -28,6 +28,7 @@ class Aulas:
                 nome_professor,
                 identificacao,
                 materia,
+                dia_semana,
                 login
             ))
 
@@ -69,6 +70,23 @@ class Aulas:
         finally:
             cursor.close()
             conexao.close()
+
+    def excluir(id_aulas:int) -> bool:
+        conexao, cursor = Conexao().conectar()
+        if not conexao:
+            print("erro ao tentar conectar")
+            return False
+        try:
+            cursor.execute(""" delete from tb_aulas where id_aulas = %s;""",
+                            [id_aulas])
+
+            conexao.commit()
+            conexao.close()
+            return True
+
+        except Exception as e:
+            print(f"erro ao excluir:{e}")
+            return False
 
 
 

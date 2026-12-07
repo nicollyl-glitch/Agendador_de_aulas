@@ -85,7 +85,7 @@ class CadastroAulasView(ft.View):
             self.campo_nome_professor.value,
             self.campo_identificacao.value,
             self.campo_materia.value,
-            self.campo_dia_semana.value
+            self.campo_dia_semana.value,
             self.login
         )
 

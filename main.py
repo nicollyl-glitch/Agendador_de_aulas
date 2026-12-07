@@ -6,7 +6,7 @@ from src.View.cadastro_usuario import CadastroUsuarioView
 from src.View.tela_cadastro_aulas import CadastroAulasView
 from src.View.telas_dias_semana import HorarioView
 
-def main(pagina:ft.Page):
+def main(pagina:ft.Page,):
     
    
   
@@ -59,12 +59,8 @@ def main(pagina:ft.Page):
 
         
         elif pagina.route == "/horario":
-
-            login = pagina.client_storage.get("login") #armazenar dados locais
-
-            tela_horario = HorarioView(pagina, login)
+            tela_horario = HorarioView(pagina)
             tela_horario.navigation_bar = barra_navegacao
-
             pagina.views.append(tela_horario)
 
 

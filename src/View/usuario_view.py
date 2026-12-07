@@ -21,12 +21,12 @@ class LoginUsuarioView(ft.View):
 
         titulo = ft.Text(value="Login",
                          size=30,
-                         font_family = "Agendador de aulas",
+                         font_family = "Elephant",
                          color = "#126b00")
         
         self.caixa_login = ft.TextField(label = "Login",
                                 border_color = "#0f5f0f",
-                                bgcolor= "#C6EEC6",
+                                bgcolor= "#eeffe6",
                                 width=300,
                                 border_radius =15,
                                 ) 
@@ -34,8 +34,8 @@ class LoginUsuarioView(ft.View):
 
 
         self.caixa_senha = ft.TextField(label = "Senha ",
-                                border_color = "#155309",
-                                bgcolor= "#B5F3A8",
+                                border_color = "#0f5f0f",
+                                bgcolor= "#eeffe6",
                                 width = 300,
                                 password = True,
                                 can_reveal_password = True,
@@ -43,14 +43,14 @@ class LoginUsuarioView(ft.View):
                                 ) 
         
         botao_entrar = ft.Button(content = "ENTRAR", 
-                          bgcolor = "#197921",
+                          bgcolor = "#095A02",
                           color = "#f9fdf9",
                           width = 250,
                           on_click = self.entrar
                         )
         
         botao_cadastre_se = ft.Button(content = "CADASTRE-SE", 
-                          bgcolor = "#085e08",
+                          bgcolor = "#095A02",
                           color = "#ffffff",
                           width = 250,
                           on_click = self.cadastrar_se
