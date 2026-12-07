@@ -79,45 +79,57 @@ class CadastroAulasView(ft.View):
     
     def cadastrar_aula(self):
 
-        
-
-        resultado = Aulas().cadastrar(
+        ja_existe = Aulas.verificar(
             self.campo_hora_inicio.value,
-            self.campo_hora_fim.value,
-            self.campo_nome_professor.value,
-            self.campo_identificacao.value,
-            self.campo_materia.value,
             self.campo_dia_semana.value,
-            self.login
         )
 
-        if resultado:
-            self.campo_hora_inicio.value = ""
-            self.campo_hora_fim.value = ""
-            self.campo_nome_professor.value = ""
-            self.campo_identificacao.value = ""
-            self.campo_materia.value = ""
-            self.campo_dia_semana.value = None
-
-
-
-            self.pagina.update()
-
+        if ja_existe:
             self.pagina.show_dialog(
                 ft.SnackBar(
-                    content="Cadastro efetuado com sucesso",
-                    bgcolor="#1e7a2c"
+                    content="Você já cadastrou uma aula nesse mesmo dia e horário!",
+                    bgcolor="#0a8006",
                 )
             )
-
         else:
-            self.pagina.show_dialog(
-                ft.SnackBar(
-                    content="Erro ao cadastrar",
-                    bgcolor="#1d630b"
-                )
+
+            resultado = Aulas().cadastrar(
+                self.campo_hora_inicio.value,
+                self.campo_hora_fim.value,
+                self.campo_nome_professor.value,
+                self.campo_identificacao.value,
+                self.campo_materia.value,
+                self.campo_dia_semana.value,
+                self.login
             )
 
+            if resultado:
+                self.campo_hora_inicio.value = ""
+                self.campo_hora_fim.value = ""
+                self.campo_nome_professor.value = ""
+                self.campo_identificacao.value = ""
+                self.campo_materia.value = ""
+                self.campo_dia_semana.value = None
 
 
-    
+
+                self.pagina.update()
+
+                self.pagina.show_dialog(
+                    ft.SnackBar(
+                        content="Cadastro efetuado com sucesso",
+                        bgcolor="#1e7a2c"
+                    )
+                )
+
+            else:
+                self.pagina.show_dialog(
+                    ft.SnackBar(
+                        content="Erro ao cadastrar",
+                        bgcolor="#1d630b"
+                    )
+                )
+
+
+
+        
