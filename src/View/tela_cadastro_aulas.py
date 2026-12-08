@@ -10,6 +10,7 @@ class CadastroAulasView(ft.View):
         super().__init__()
 
         self.bgcolor = "#ecffe6"
+        self.vertical_alignment= "Center"
         self.horizontal_alignment = "Center"
         self.pagina = pagina
         self.route = "/cadastroaulas"
@@ -28,28 +29,30 @@ class CadastroAulasView(ft.View):
         self.campo_hora_inicio = ft.TextField(label = "Horario do inicio",
                                               bgcolor = "#C6EEC6",
                                               border_radius = 15,
-                                              border_color = "#04641c" 
+                                              border_color = "#04641c",
+                                               width=500
                          )
 
         self.campo_hora_fim = ft.TextField(label = "Horario do fim",
                                             bgcolor = "#C6EEC6",
                                             border_radius = 15,
-                                            border_color = "#04641c" )
+                                            border_color = "#04641c",
+                                            width=500 )
 
         
 
         self.campo_nome_professor = ft.TextField(label = "Nome do professor",
                                                             bgcolor = "#C6EEC6",
                                                             border_radius = 15,
-                                                            border_color = "#04641c" )
+                                                            border_color = "#04641c",width=500 )
         self.campo_identificacao = ft.TextField(label = "Sala",
                                                             bgcolor = "#C6EEC6",
                                                             border_radius = 15,
-                                                            border_color = "#04641c" )
+                                                            border_color = "#04641c",width=500 )
         self.campo_materia= ft.TextField(label = "Materia",
                                                             bgcolor = "#C6EEC6",
                                                             border_radius = 15,
-                                                            border_color = "#04641c" )
+                                                            border_color = "#04641c",width=500 )
 
         self.campo_dia_semana = ft.Dropdown(
                                 label="Dia da semana",
@@ -60,7 +63,7 @@ class CadastroAulasView(ft.View):
                                     ft.dropdown.Option("Quinta-feira"),
                                     ft.dropdown.Option("Sexta-feira"),
                                 ],
-                                width=250
+                                width=500
                             )
                                     
 
@@ -68,7 +71,8 @@ class CadastroAulasView(ft.View):
         button_salvar = ft.Button(content = "Salvar", 
                           bgcolor = "#1e6b0f",
                           color = "#ffffff",
-                          width = 250,
+                          width = 350,
+                          height = 50,
                           on_click = self.cadastrar_aula)
 
 

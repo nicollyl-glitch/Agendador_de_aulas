@@ -42,7 +42,7 @@ class HorarioView(ft.View):
             if horario not in horarios:
                 horarios.append(horario)
 
-        horarios.sort()
+        horarios.sort() #*aprendi(sort serve aparecer os horarios em  ordem cronológica)
 
         # Cabeçalho da tabela
         cabecalho = [
@@ -178,6 +178,14 @@ class HorarioView(ft.View):
             controls=linhas,
             spacing=4,
             scroll=ft.ScrollMode.AUTO,
+           
+        )
+
+               # 1. No cabeçalho e nas linhas, adicione tight=True
+        tabela = ft.Column(
+            controls=linhas,
+            spacing=4,
+            width=895,  # Largura exata das 6 colunas -> centraliza perfeitamente!
         )
 
         self.controls = [
@@ -192,9 +200,11 @@ class HorarioView(ft.View):
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 ),
                 padding=15,
-                expand=True,
+                alignment=ft.Alignment.TOP_CENTER,  # Centraliza no meio sem cortar o topo!
             )
         ]
+
+        
 
         
 
@@ -368,11 +378,13 @@ class HorarioView(ft.View):
         else:
             mensagem = f"Total de {len(aulas)} aula(s) cadastrada(s)."
 
+            
         tabela = ft.Column(
             controls=linhas,
             spacing=4,
-            scroll=ft.ScrollMode.AUTO,
+            width=895,  # Largura exata das 6 colunas -> centraliza perfeitamente!
         )
+
         self.controls = [
             ft.Container(
                 content=ft.Column(
@@ -385,8 +397,6 @@ class HorarioView(ft.View):
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 ),
                 padding=15,
-                expand=True,
+                alignment=ft.Alignment.TOP_CENTER,  # Centraliza no meio sem cortar o topo!
             )
         ]
-
-        

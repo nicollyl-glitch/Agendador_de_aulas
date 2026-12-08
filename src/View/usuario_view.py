@@ -26,7 +26,7 @@ class LoginUsuarioView(ft.View):
         
         self.caixa_login = ft.TextField(label = "Login",
                                 border_color = "#0f5f0f",
-                                bgcolor= "#eeffe6",
+                                bgcolor= "#C6EEC6",
                                 width=300,
                                 border_radius =15,
                                 ) 
@@ -35,7 +35,7 @@ class LoginUsuarioView(ft.View):
 
         self.caixa_senha = ft.TextField(label = "Senha ",
                                 border_color = "#0f5f0f",
-                                bgcolor= "#eeffe6",
+                                bgcolor= "#C6EEC6",
                                 width = 300,
                                 password = True,
                                 can_reveal_password = True,

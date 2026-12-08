@@ -36,16 +36,16 @@ class CadastroUsuarioView(ft.View):
 
 
         self.campo_login = ft.TextField(label= "Digite o login",
-                                   bgcolor= "#c9ffc7",
+                                   bgcolor= "#C6EEC6",
                                    border_radius =15,
-                                   border_color = "#065f1d"
+                                   border_color = "#04641c"
 
                                    )
 
      
 
         self.campo_senha = ft.TextField(label= "Digite a senha",
-                                   bgcolor= "#c7ffd3",
+                                   bgcolor= "#C6EEC6",
                                    border_radius =15,
                                    border_color="#04641c", 
                                    password = True,
@@ -56,7 +56,8 @@ class CadastroUsuarioView(ft.View):
 
 
         button_cadastrar = ft.Button(content= "Cadastrar",
-                                     bgcolor= "#a7f7b9",
+                                     bgcolor= "#04641c",
+                                      color = "#ffffff",
                                      width=250,
                                      on_click = self.cadastrar
         
@@ -65,7 +66,8 @@ class CadastroUsuarioView(ft.View):
        
 
         button_voltar = ft.Button(content= "Voltar ao login",
-                                  bgcolor="#c8fcc3",
+                                  bgcolor="#04641c",
+                                   color = "#ffffff",
                                   on_click = self.voltar_login,
 
                                  )
